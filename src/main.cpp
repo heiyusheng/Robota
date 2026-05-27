@@ -1,10 +1,9 @@
 #include "main.h"
-
+ASSET (path_txt);//means path_txt
 // --- Motors ---
 // Standard PROS motor groups. (Negative ports reverse the motor)
 MotorGroup leftMotors({1, 9});
 MotorGroup rightMotors({-2, -10});
-
 MotorGroup intakeMotors({8, -3}); 
 Motor intakeLiftMotor(-5); 
 Motor trayLiftMotor(7);   
@@ -14,7 +13,7 @@ Drivetrain drivetrain(&leftMotors, // left motor group
                       &rightMotors, // right motor group
                       12.0, // track width (12 inches)
                       Omniwheel::NEW_4, // using new 4" omnis
-                      200, // drivetrain rpm
+                      200, // drivetra`in rpm
                       2); // horizontal drift (2 is standard for normal drive)
 
 // --- Odometry Sensors ---
@@ -27,8 +26,8 @@ OdomSensors sensors(nullptr, // vertical tracking wheel 1
 
 // --- PID Controllers ---
 // Placeholder values - you will need to tune these!
-ControllerSettings lateral_controller(10, 0, 3, 3, 1, 100, 3, 500, 20);
-ControllerSettings angular_controller(2, 0, 10, 3, 1, 100, 3, 500, 0);
+ControllerSettings lateral_controller(8, 0, 25, 3, 1, 100, 3, 500, 15);
+ControllerSettings angular_controller(4, 0, 35, 3, 1, 100, 3, 500, 0);
 
 // --- Initialize Chassis ---
 Chassis chassis(drivetrain, lateral_controller, angular_controller, sensors);
@@ -73,6 +72,21 @@ void competition_initialize() {}
 
 void autonomous() {}
 
+void follow_path(){
+   // 1. Set Start position
+   // The X, Y, and Heading must exactly match the start of your JerryIO path!
+   chassis.setPose(0,0,0); 
+
+   // 2.Follow the Path
+   // Paramenters; (Asset Name, Lookhead Distance, Timeout in milliseconds)
+   chassis.follow(path_txt, 5, 4000);
+
+   // 3. Wait for Completion
+   // This prevents the robot from skipping to the next line of code before it finishes driving.
+   chassis.waitUntilDone();
+
+}
+
 /**
  * Runs the operator control code.
  */
@@ -96,13 +110,13 @@ void opcontrol() {
          // --- Manual Drive Logic ---
         int throttle = master.get_analog(ANALOG_LEFT_Y);
         int turn = master.get_analog(ANALOG_RIGHT_X);
-
-        chassis.curvature(throttle, turn);
+        
+        chassis.arcade(throttle, turn);
 
         // --- Metric Movement Test (~30cm) ---
         if (master.get_digital_new_press(DIGITAL_X)) {
-            chassis.setPose(0, 0, 0);
-            chassis.moveToPoint(0, 11.81, 2000);
+            chassis.setPose(-8.162, -53.612, 95.638);
+            chassis.follow(path_txt, 10, 8000);
             chassis.waitUntilDone();
         }
 
@@ -145,5 +159,3 @@ void opcontrol() {
         delay(10); 
     }
 }
-
-
