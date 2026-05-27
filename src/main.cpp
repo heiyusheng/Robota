@@ -115,10 +115,7 @@ void opcontrol() {
 
         // --- Metric Movement Test (~30cm) ---
         if (master.get_digital_new_press(DIGITAL_X)) {
-            chassis.setPose(64.146, 64.723, 86.553);
-            chassis.follow(path_txt, 10, 8000);
-            chassis.waitUntilDone();
-            continue;
+            follow_path();
         }
 
 
