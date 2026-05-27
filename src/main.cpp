@@ -75,7 +75,7 @@ void autonomous() {}
 void follow_path(){
    // 1. Set Start position
    // The X, Y, and Heading must exactly match the start of your JerryIO path!
-   chassis.setPose(0,0,0); 
+   chassis.setPose(64.146, 64.723, 86.553); 
 
    // 2.Follow the Path
    // Paramenters; (Asset Name, Lookhead Distance, Timeout in milliseconds)
@@ -97,7 +97,7 @@ void opcontrol() {
    // --- Speed Limits ---
     const int INTAKE_SPEED = 127;    
     const int ARM_UP_SPEED = 100;    
-    const int ARM_DOWN_SPEED = 70;   
+    const int ARM_DOWN_SPEED = 70;    
     const int TRAY_OUT_SPEED = 50;   
     const int TRAY_IN_SPEED = 70;    
 
@@ -115,9 +115,10 @@ void opcontrol() {
 
         // --- Metric Movement Test (~30cm) ---
         if (master.get_digital_new_press(DIGITAL_X)) {
-            chassis.setPose(-8.162, -53.612, 95.638);
+            chassis.setPose(64.146, 64.723, 86.553);
             chassis.follow(path_txt, 10, 8000);
             chassis.waitUntilDone();
+            continue;
         }
 
 
