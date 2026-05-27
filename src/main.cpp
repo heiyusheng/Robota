@@ -75,7 +75,7 @@ void autonomous() {}
 void follow_path(){
    // 1. Set Start position
    // The X, Y, and Heading must exactly match the start of your JerryIO path!
-   chassis.setPose(64.146, 64.723, 86.553); 
+   chassis.setPose(635.89, 46.983, 88.381); 
 
    // 2.Follow the Path
    // Paramenters; (Asset Name, Lookhead Distance, Timeout in milliseconds)
