@@ -11,7 +11,7 @@ Motor trayLiftMotor(7);
 // --- Drivetrain Configuration ---
 Drivetrain drivetrain(&leftMotors, // left motor group
                       &rightMotors, // right motor group
-                      12.0, // track width (12 inches)
+                      10.0, // track width changed to 10
                       Omniwheel::NEW_4, // using new 4" omnis
                       200, // drivetra`in rpm
                       2); // horizontal drift (2 is standard for normal drive)
