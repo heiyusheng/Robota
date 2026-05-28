@@ -27,8 +27,8 @@ OdomSensors sensors(nullptr, // vertical tracking wheel 1
 // --- PID Controllers ---
 // Placeholder values - you will need to tune these!
 // Tuned controler setting to a
-ControllerSettings lateral_controller(8, 0, 25, 3, 1, 100, 3, 500, 15);
-ControllerSettings angular_controller(4, 0, 35, 3, 1, 100, 3, 500, 10);
+ControllerSettings lateral_controller(10, 0, 3, 3, 1, 100, 3, 500, 15);
+ControllerSettings angular_controller(3, 0, 10, 3, 1, 100, 3, 500, 10);
 //changed the PId values to avid overshooting
 
 // --- Initialize Chassis ---
