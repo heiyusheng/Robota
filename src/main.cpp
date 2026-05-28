@@ -28,7 +28,8 @@ OdomSensors sensors(nullptr, // vertical tracking wheel 1
 // Placeholder values - you will need to tune these!
 // Tuned controler setting to a
 ControllerSettings lateral_controller(8, 0, 25, 3, 1, 100, 3, 500, 15);
-ControllerSettings angular_controller(4, 0, 35, 3, 1, 100, 3, 500, 0);
+ControllerSettings angular_controller(4, 0, 35, 3, 1, 100, 3, 500, 10);
+//changed the PId values to avid overshooting
 
 // --- Initialize Chassis ---
 Chassis chassis(drivetrain, lateral_controller, angular_controller, sensors);
@@ -80,7 +81,7 @@ void follow_path(){
 
    // 2.Follow the Path
    // Changed lookahead sitance to 5, as my path is very curved and having too large of a look ahead distance means that it will take the most effient route to a distance further away rather in a straight line
-   chassis.follow(path_txt, 5, 4000);
+   chassis.follow(path_txt, 12, 4000);
 
    // 3. Wait for Completion
    // This prevents the robot from skipping to the next line of code before it finishes driving.
@@ -158,4 +159,4 @@ void opcontrol() {
 
         delay(10); 
     }
-
+}
