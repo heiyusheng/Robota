@@ -26,6 +26,7 @@ OdomSensors sensors(nullptr, // vertical tracking wheel 1
 
 // --- PID Controllers ---
 // Placeholder values - you will need to tune these!
+// Tuned controler setting to a
 ControllerSettings lateral_controller(8, 0, 25, 3, 1, 100, 3, 500, 15);
 ControllerSettings angular_controller(4, 0, 35, 3, 1, 100, 3, 500, 0);
 
@@ -74,11 +75,11 @@ void autonomous() {}
 
 void follow_path(){
    // 1. Set Start position
-   // The X, Y, and Heading must exactly match the start of your JerryIO path!
-   chassis.setPose(635.89, 46.983, 88.381); 
+   // changes these values to match the start of my JerryIO path
+   chassis.setPose(35.89, 46.983, 88.381); 
 
    // 2.Follow the Path
-   // Paramenters; (Asset Name, Lookhead Distance, Timeout in milliseconds)
+   // Changed lookahead sitance to 5, as my path is very curved and having too large of a look ahead distance means that it will take the most effient route to a distance further away rather in a straight line
    chassis.follow(path_txt, 5, 4000);
 
    // 3. Wait for Completion
@@ -110,12 +111,13 @@ void opcontrol() {
          // --- Manual Drive Logic ---
         int throttle = master.get_analog(ANALOG_LEFT_Y);
         int turn = master.get_analog(ANALOG_RIGHT_X);
-        
+        //changed this from curvature to arcade because i wanted to
         chassis.arcade(throttle, turn);
 
         // --- Metric Movement Test (~30cm) ---
         if (master.get_digital_new_press(DIGITAL_X)) {
             follow_path();
+            //deleted codes here as it repeated previous codes in follow_path
         }
 
 
@@ -156,4 +158,4 @@ void opcontrol() {
 
         delay(10); 
     }
-}
+

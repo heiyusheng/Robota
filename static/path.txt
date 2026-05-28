@@ -159,6 +159,7 @@
 47.326, -47.903, 0
 42.712, -67.364, 0
 endData
+//changed max speed to 80 instead of 100 to avoid overshooting
 80
 100
 200
