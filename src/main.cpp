@@ -45,7 +45,7 @@ void on_center_button() {
 
 void initialize() {
     lcd::initialize();
-    lcd::set_text(1, "Hello Mr Mendendorp if you're marking this");
+    lcd::set_text(1, "Hello Mr Medendorp if you're marking this");
     lcd::register_btn1_cb(on_center_button);
 
     intakeLiftMotor.tare_position();
