@@ -24,10 +24,10 @@ OdomSensors sensors(nullptr,
                     &imu); 
 
 
-// Tuned controler setting (D values) to try to prevent oscillation 
+// PID (D values) to try to prevent oscillation 
 ControllerSettings lateral_controller(10, 0, 3, 3, 1, 100, 3, 500, 15);
 ControllerSettings angular_controller(3, 0, 10, 3, 1, 100, 3, 500, 10);
-//changed the PId values to avoid overshooting... didn't really help with the success of my challenge
+//changed the PID values to avoid overshooting... didn't really help with the success of my challenge
 
 Chassis chassis(drivetrain, lateral_controller, angular_controller, sensors);
 
@@ -45,7 +45,7 @@ void on_center_button() {
 
 void initialize() {
     lcd::initialize();
-    lcd::set_text(1, "Hello BH Student!");
+    lcd::set_text(1, "Hello Mr Mendendorp if you're marking this");
     lcd::register_btn1_cb(on_center_button);
 
     intakeLiftMotor.tare_position();
@@ -67,7 +67,8 @@ void follow_path(){
    // changed these values to match the start of my JerryIO path
    chassis.setPose(35.89, 46.983, 88.381); 
 
-   // Changed lookahead ditance to 5 then to 12, as my path is very curved and having too large of a look ahead distance means that it will take the most effient route to a distance further away rather in a straight line
+   // Changed lookahead ditance to 5 as my path is very curved and having too large of a look ahead distance means that it will take the most effient route to a distance further away rather in a straight line
+   // then i changed it to 12 because it was occiallting a lot. 
    chassis.follow(path_txt, 12, 4000);
 
    chassis.waitUntilDone();
