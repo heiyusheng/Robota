@@ -343,7 +343,7 @@ void autonomous() {
             pros::delay(20);
         }
 
-        // Stay stopped if neither colour is recognised.
+    
         // trial 8: changed robot to keep driving fowards if color is not recognized (for example the grey floor)
         // If no color is accepted in 2 seconds, move forward 5 cm and check again on the next loop.
         if (color == 0) {
